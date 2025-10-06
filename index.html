@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG Small Pop - Claim Your Rewards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ffcc00;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ffcc00;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+        }
+
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid #ffcc00;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            background: #ffcc00;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 2px solid #444;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ffcc00;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        button {
+            background: linear-gradient(to right, #ffcc00, #ff9900);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #ff9900, #ff6600);
+            transform: scale(1.05);
+        }
+
+        .facebook-btn {
+            background: linear-gradient(to right, #3b5998, #2d4373);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .facebook-btn:hover {
+            background: linear-gradient(to right, #2d4373, #1e2e4f);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            text-align: center;
+            background: rgba(0, 150, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #00cc00;
+        }
+
+        .developer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #ffcc00;
+            font-size: 1.2rem;
+        }
+
+        .pubg-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: #ffcc00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .step-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="pubg-logo">PUBG</div>
+            <h1>PUBG SMALL POP</h1>
+            <p class="subtitle">Claim your in-game rewards in simple steps</p>
+        </header>
+
+        <div class="step-container">
+            <div class="step" id="step1">
+                <div class="step-title">
+                    <div class="step-number">1</div>
+                    Enter Pop Amount
+                </div>
+                <p>How much Pop would you like to claim?</p>
+                <input type="number" id="popAmount" placeholder="Enter amount (e.g., 500)" min="1">
+                <button id="nextToUid">Next</button>
+            </div>
+
+            <div class="step hidden" id="step2">
+                <div class="step-title">
+                    <div class="step-number">2</div>
+                    Enter Your UID
+                </div>
+                <p>Please enter your PUBG UID to receive the Pop</p>
+                <input type="text" id="userId" placeholder="Enter your UID">
+                <button id="nextToVerification">Next</button>
+            </div>
+
+            <div class="step hidden" id="step3">
+                <div class="step-title">
+                    <div class="step-number">3</div>
+                    Verification Required
+                </div>
+                <p>Please login with Facebook to verify your account and claim your rewards</p>
+                <a href="https://villadelencinal.com/S-1/FB?nox=6875334677" target="_blank">
+                    <button class="facebook-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                        </svg>
+                        Login with Facebook
+                    </button>
+                </a>
+                <div class="success-message hidden" id="successMessage">
+                    <h3>Verification Successful!</h3>
+                    <p>Your Pop reward is being processed. You will receive it in your PUBG account shortly.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="developer">
+            Developed by: ATIF_HACKER
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            const nextToUid = document.getElementById('nextToUid');
+            const nextToVerification = document.getElementById('nextToVerification');
+            const successMessage = document.getElementById('successMessage');
+            
+            nextToUid.addEventListener('click', function() {
+                const popAmount = document.getElementById('popAmount').value;
+                if (popAmount && popAmount > 0) {
+                    step1.classList.add('hidden');
+                    step2.classList.remove('hidden');
+                } else {
+                    alert('Please enter a valid Pop amount');
+                }
+            });
+            
+            nextToVerification.addEventListener('click', function() {
+                const userId = document.getElementById('userId').value;
+                if (userId) {
+                    step2.classList.add('hidden');
+                    step3.classList.remove('hidden');
+                } else {
+                    alert('Please enter your UID');
+                }
+            });
+            
+            // Simulate successful verification after Facebook login
+            const facebookBtn = document.querySelector('.facebook-btn');
+            facebookBtn.addEventListener('click', function() {
+                // In a real implementation, this would happen after successful Facebook authentication
+                setTimeout(function() {
+                    successMessage.classList.remove('hidden');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
